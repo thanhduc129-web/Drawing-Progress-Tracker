@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Drawing Progress Tracker</title>
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Drawing Tracker" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e3a5f; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f4f6f9; }
+    #setupNotice { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; padding: 24px; text-align: center; color: #fff; }
+    #setupNotice .card { max-width: 460px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 22px; }
+  </style>
+</head>
+<body>
+  <iframe id="appFrame" allow="clipboard-read; clipboard-write" allowfullscreen></iframe>
+  <div id="setupNotice">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">Chưa gắn link Web App</h2>
+      <p style="margin:0;font-size:13px;line-height:1.5;color:#e2e8f0;">Mở file <strong>index.html</strong> và thay dòng <code>DAN_LINK_WEB_APP_EXEC_CUA_BAN_VAO_DAY</code> bằng đường dẫn <code>https://script.google.com/macros/s/.../exec</code> của bạn.</p>
+    </div>
+  </div>
+  <script>
+    // BƯỚC DUY NHẤT CẦN SỬA: Dán link /exec của Google Apps Script vào giữa hai dấu nháy dưới đây
+    const WEB_APP_URL = "DAN_LINK_WEB_APP_EXEC_CUA_BAN_VAO_DAY";
+
+    if (!WEB_APP_URL || WEB_APP_URL.includes("AKfycbwNSu79stHIiYrPfUVJCknTvx8GaDo4Ily_7WTmBN2iwvtdE4EIHYp7xmg7IeFuuzM")) {
+      document.getElementById("setupNotice").style.display = "flex";
+    } else {
+      document.getElementById("appFrame").src = WEB_APP_URL;
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
